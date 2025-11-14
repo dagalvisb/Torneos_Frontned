@@ -6,6 +6,6 @@ import { Component } from '@angular/core';
   templateUrl: './detail.component.html',
   styleUrl: './detail.component.css',
 })
-export class Detail {
+export class DetailComponent {
 
 }

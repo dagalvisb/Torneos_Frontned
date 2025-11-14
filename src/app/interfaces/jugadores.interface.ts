@@ -1,4 +1,4 @@
-export interface jugadores {
+export interface Jugadores {
   id: number;
   nombre: string;
   posicion: string;

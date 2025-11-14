@@ -1,4 +1,4 @@
-export interface Partido {
+export interface Partidos {
   id: number;
   equipoLocalId: number;
   equipoVisitanteId: number;
