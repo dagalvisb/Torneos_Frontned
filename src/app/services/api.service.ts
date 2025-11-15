@@ -118,7 +118,7 @@ export class ApiService {
       id: id
     };
     console.log('Datos enviados para actualizar equipo:', EquipoToSend);
-    return this.http.put<Equipos>(`${this.baseUrl}/Equipo/editarEquipo/${id}`, EquipoToSend, this.httpOptions)
+    return this.http.put<Equipos>(`${this.baseUrl}/Equipo/EditarEquipo?id=${id}`, EquipoToSend, this.httpOptions)
       .pipe(
         map(updatedEquipo => ({...updatedEquipo})),
         catchError(this.handleError)
@@ -131,7 +131,7 @@ export class ApiService {
       id: id
     };
     console.log('Datos enviados para actualizar jugador:', JugadorToSend);
-    return this.http.put<Jugadores>(`${this.baseUrl}/Jugador/editarJugador/${id}`, JugadorToSend, this.httpOptions)
+    return this.http.put<Jugadores>(`${this.baseUrl}/Jugador/EditarJugador?id=${id}`, JugadorToSend, this.httpOptions)
       .pipe(
         map(updatedJugador => ({...updatedJugador})),
         catchError(this.handleError)
@@ -144,7 +144,7 @@ export class ApiService {
       id: id
     };
     console.log('Datos enviados para actualizar partido:', PartidoToSend);
-    return this.http.put<Partidos>(`${this.baseUrl}/Partido/editarPartido/${id}`, PartidoToSend, this.httpOptions)
+    return this.http.put<Partidos>(`${this.baseUrl}/Partido/EditarPartido?id=${id}`, PartidoToSend, this.httpOptions)
       .pipe(
         map(updatedPartido => ({...updatedPartido})),
         catchError(this.handleError)
@@ -152,7 +152,7 @@ export class ApiService {
   }
   //Delete api equipo
   deleteEquipo(id: number): Observable<boolean> {
-    return this.http.delete(`${this.baseUrl}/Equipo/eliminarEquipo/${id}`, this.httpOptions)
+    return this.http.delete(`${this.baseUrl}/Equipo/EliminarEquipo?id=${id}`, this.httpOptions)
       .pipe(
         map(() => true),
         catchError(this.handleError)
@@ -160,7 +160,7 @@ export class ApiService {
   }
   //Delete api jugador
   deleteJugador(id: number): Observable<boolean> {
-    return this.http.delete(`${this.baseUrl}/Jugador/eliminarJugador/${id}`, this.httpOptions)
+    return this.http.delete(`${this.baseUrl}/Jugador/EliminarJugador?id=${id}`, this.httpOptions)
       .pipe(
         map(() => true),
         catchError(this.handleError)
@@ -168,7 +168,7 @@ export class ApiService {
   }
   //Delete api partido
   deletePartido(id: number): Observable<boolean> {
-    return this.http.delete(`${this.baseUrl}/Partido/eliminarPartido/${id}`, this.httpOptions)
+    return this.http.delete(`${this.baseUrl}/Partido/EliminarPartido?id=${id}`, this.httpOptions)
       .pipe(
         map(() => true),
         catchError(this.handleError)
