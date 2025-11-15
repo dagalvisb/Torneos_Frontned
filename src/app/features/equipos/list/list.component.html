@@ -44,7 +44,7 @@
         <div class="card text-center p-4">
             <div class="card-bpdy">
                 <h5 class="card-title">No hay equipos inscritos</h5>
-                <a href="#" class="btn btn-success">Inscribir un equipo</a>
+                <a [routerLink]="['/equipos/create']" class="btn btn-success">Inscribir un equipo</a>
             </div>
         </div>
     </div>
@@ -60,10 +60,10 @@
                     <p class="card-text">Año de fundación: {{ Equipo.fundacion }}</p>
                     <a [routerLink]="['/equipos', Equipo.id]"
                     class="btn btn-success m-1"
-                    title="Ver detalles">Detalles</a>
-                    <a [routerLink]="['/equipos/edit/', Equipo.id]"
+                    title="Ver detalles">Jugadores</a>
+                    <a [routerLink]="['/equipos/edit', Equipo.id]"
                     class="btn btn-warning m-1"
-                    title="Editar">Actualizar</a>
+                    title="Editar">Editar</a>
                     <a class="btn btn-danger m-1"
                     (click)="onDeleteEquipo(+Equipo.id)"
                     title="Eliminar">Eliminar</a>

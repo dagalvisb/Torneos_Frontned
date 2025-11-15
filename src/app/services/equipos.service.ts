@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, Observable, of, tap, throwError } from 'rxjs';
 import { Equipos } from '../interfaces/equipos.interface';
 import { ApiService } from './api.service';
+import { Jugadores } from '../interfaces/jugadores.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -48,6 +49,14 @@ export class EquiposService {
     );
     console.log("Variable para obtener equipos",obtenerEquipos);
     return obtenerEquipos;
+  }
+  getJugadoresByEquipoId(equipoId: number): Observable<Jugadores[]> {
+    return this.apiService.getJugadoresByEquipoId(equipoId).pipe(
+      catchError((error) => {
+        this.setError(error.message);
+        return throwError(() => error);
+      })
+    );
   }
   // Crear nuevo equipo
   createEquipo(equipo: Omit<Equipos, 'id'>): Observable<Equipos> {

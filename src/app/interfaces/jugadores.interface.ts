@@ -2,6 +2,6 @@ export interface Jugadores {
   id: number;
   nombre: string;
   posicion: string;
-  numero: number;
+  edad: number;
   equipoId: number;
 }

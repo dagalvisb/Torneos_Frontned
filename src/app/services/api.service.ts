@@ -33,6 +33,13 @@ export class ApiService {
         catchError(this.handleError)
       );
   }
+  //Get api jugadores by equipo id
+  getJugadoresByEquipoId(equipoId: number): Observable<Jugadores[]> {
+    return this.http.get<Jugadores[]>(`${this.baseUrl}/Equipo/jugadoresEquipo/${equipoId}`, this.httpOptions)
+      .pipe(
+        catchError(this.handleError)
+      );
+  }
   //Get api partidos
   getPartidos(): Observable<Partidos[]> {
     return this.http.get<Partidos[]>(`${this.baseUrl}/Partido/ListaPartidos`, this.httpOptions)
@@ -43,7 +50,7 @@ export class ApiService {
   }
   //Get api equipos by id
   getEquiposById(id: number): Observable<Equipos> {
-    return this.http.get<Equipos>(`${this.baseUrl}/Equipo/verEquipo/${id}`, this.httpOptions)
+    return this.http.get<Equipos>(`${this.baseUrl}/Equipo/verEquipos?id=${id}`, this.httpOptions)
       .pipe(
         map(Equipo => ({...Equipo})),
         catchError(this.handleError)
@@ -51,7 +58,7 @@ export class ApiService {
   }
   //Get api jugadores by id
   getJugadoresById(id: number): Observable<Jugadores> {
-    return this.http.get<Jugadores>(`${this.baseUrl}/Jugador/verJugador/${id}`, this.httpOptions)
+    return this.http.get<Jugadores>(`${this.baseUrl}/Jugador/verJugadores/${id}`, this.httpOptions)
       .pipe(
         map(Jugador => ({...Jugador})),
         catchError(this.handleError)
@@ -59,7 +66,7 @@ export class ApiService {
   }
   //Get api partidos by id
   getPartidosById(id: number): Observable<Partidos> {
-    return this.http.get<Partidos>(`${this.baseUrl}/Partido/verPartido/${id}`, this.httpOptions)
+    return this.http.get<Partidos>(`${this.baseUrl}/Partido/verPartidos/${id}`, this.httpOptions)
       .pipe(
         map(Partido => ({...Partido})),
         catchError(this.handleError)
