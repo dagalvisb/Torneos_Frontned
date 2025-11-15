@@ -2,9 +2,9 @@ export const API_CONFIG = {
   baseUrl: 'https://localhost:7248/api',
   endpoints: {
     
-    partidos: '/partidos',
-    equipos: '/equipos',
-    jugadores: '/jugadores'
+    partidos: '/Partido',
+    equipos: '/Equipo',
+    jugadores: '/Jugador'
      
   },
   headers: {

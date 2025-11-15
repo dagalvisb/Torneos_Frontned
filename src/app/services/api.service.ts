@@ -19,7 +19,7 @@ export class ApiService {
   constructor(private http: HttpClient) {}
   //Get api equipos
   getEquipos(): Observable<Equipos[]> {
-    return this.http.get<Equipos[]>(`${this.baseUrl}/Equipos/ListaEquipos`, this.httpOptions)
+    return this.http.get<Equipos[]>(`${this.baseUrl}/Equipo/ListaEquipos`, this.httpOptions)
       .pipe(
         map(Equipos => Equipos.map(Equipos => ({...Equipos}))),
         catchError(this.handleError)
@@ -27,7 +27,7 @@ export class ApiService {
   }
   //Get api jugadores
   getJugadores(): Observable<Jugadores[]> {
-    return this.http.get<Jugadores[]>(`${this.baseUrl}/Jugadores/ListaJugadores`, this.httpOptions)
+    return this.http.get<Jugadores[]>(`${this.baseUrl}/Jugador/ListaJugadores`, this.httpOptions)
       .pipe(
         map(Jugadores => Jugadores.map(Jugadores => ({...Jugadores}))),
         catchError(this.handleError)
@@ -35,7 +35,7 @@ export class ApiService {
   }
   //Get api partidos
   getPartidos(): Observable<Partidos[]> {
-    return this.http.get<Partidos[]>(`${this.baseUrl}/Partidos/ListaPartidos`, this.httpOptions)
+    return this.http.get<Partidos[]>(`${this.baseUrl}/Partido/ListaPartidos`, this.httpOptions)
       .pipe(
         map(Partidos => Partidos.map(Partidos => ({...Partidos}))),
         catchError(this.handleError)
@@ -43,7 +43,7 @@ export class ApiService {
   }
   //Get api equipos by id
   getEquiposById(id: number): Observable<Equipos> {
-    return this.http.get<Equipos>(`${this.baseUrl}/Equipos/verEquipo/${id}`, this.httpOptions)
+    return this.http.get<Equipos>(`${this.baseUrl}/Equipo/verEquipo/${id}`, this.httpOptions)
       .pipe(
         map(Equipo => ({...Equipo})),
         catchError(this.handleError)
@@ -51,7 +51,7 @@ export class ApiService {
   }
   //Get api jugadores by id
   getJugadoresById(id: number): Observable<Jugadores> {
-    return this.http.get<Jugadores>(`${this.baseUrl}/Jugadores/verJugador/${id}`, this.httpOptions)
+    return this.http.get<Jugadores>(`${this.baseUrl}/Jugador/verJugador/${id}`, this.httpOptions)
       .pipe(
         map(Jugador => ({...Jugador})),
         catchError(this.handleError)
@@ -59,7 +59,7 @@ export class ApiService {
   }
   //Get api partidos by id
   getPartidosById(id: number): Observable<Partidos> {
-    return this.http.get<Partidos>(`${this.baseUrl}/Partidos/verPartido/${id}`, this.httpOptions)
+    return this.http.get<Partidos>(`${this.baseUrl}/Partido/verPartido/${id}`, this.httpOptions)
       .pipe(
         map(Partido => ({...Partido})),
         catchError(this.handleError)
@@ -72,7 +72,7 @@ export class ApiService {
       id: 0
     };
     console.log('Datos enviados para crear equipo:', EquipoToSend);
-    return this.http.post<Equipos>(`${this.baseUrl}/Equipos/CrearEquipo`, EquipoToSend, this.httpOptions)
+    return this.http.post<Equipos>(`${this.baseUrl}/Equipo/CrearEquipo`, EquipoToSend, this.httpOptions)
       .pipe(
         map(newEquipo => ({...newEquipo})),
         catchError(this.handleError)
@@ -85,7 +85,7 @@ export class ApiService {
       id: 0
     };
     console.log('Datos enviados para crear jugador:', JugadorToSend);
-    return this.http.post<Jugadores>(`${this.baseUrl}/Jugadores/CrearJugador`, JugadorToSend, this.httpOptions)
+    return this.http.post<Jugadores>(`${this.baseUrl}/Jugador/CrearJugador`, JugadorToSend, this.httpOptions)
       .pipe(
         map(newJugador => ({...newJugador})),
         catchError(this.handleError)
@@ -98,7 +98,7 @@ export class ApiService {
       id: 0
     };
     console.log('Datos enviados para crear partido:', PartidoToSend);
-    return this.http.post<Partidos>(`${this.baseUrl}/Partidos/CrearPartido`, PartidoToSend, this.httpOptions)
+    return this.http.post<Partidos>(`${this.baseUrl}/Partido/CrearPartido`, PartidoToSend, this.httpOptions)
       .pipe(
         map(newPartido => ({...newPartido})),
         catchError(this.handleError)
@@ -111,7 +111,7 @@ export class ApiService {
       id: id
     };
     console.log('Datos enviados para actualizar equipo:', EquipoToSend);
-    return this.http.put<Equipos>(`${this.baseUrl}/Equipos/editarEquipo/${id}`, EquipoToSend, this.httpOptions)
+    return this.http.put<Equipos>(`${this.baseUrl}/Equipo/editarEquipo/${id}`, EquipoToSend, this.httpOptions)
       .pipe(
         map(updatedEquipo => ({...updatedEquipo})),
         catchError(this.handleError)
@@ -124,7 +124,7 @@ export class ApiService {
       id: id
     };
     console.log('Datos enviados para actualizar jugador:', JugadorToSend);
-    return this.http.put<Jugadores>(`${this.baseUrl}/Jugadores/editarJugador/${id}`, JugadorToSend, this.httpOptions)
+    return this.http.put<Jugadores>(`${this.baseUrl}/Jugador/editarJugador/${id}`, JugadorToSend, this.httpOptions)
       .pipe(
         map(updatedJugador => ({...updatedJugador})),
         catchError(this.handleError)
@@ -137,9 +137,33 @@ export class ApiService {
       id: id
     };
     console.log('Datos enviados para actualizar partido:', PartidoToSend);
-    return this.http.put<Partidos>(`${this.baseUrl}/Partidos/editarPartido/${id}`, PartidoToSend, this.httpOptions)
+    return this.http.put<Partidos>(`${this.baseUrl}/Partido/editarPartido/${id}`, PartidoToSend, this.httpOptions)
       .pipe(
         map(updatedPartido => ({...updatedPartido})),
+        catchError(this.handleError)
+      );
+  }
+  //Delete api equipo
+  deleteEquipo(id: number): Observable<boolean> {
+    return this.http.delete(`${this.baseUrl}/Equipo/eliminarEquipo/${id}`, this.httpOptions)
+      .pipe(
+        map(() => true),
+        catchError(this.handleError)
+      );
+  }
+  //Delete api jugador
+  deleteJugador(id: number): Observable<boolean> {
+    return this.http.delete(`${this.baseUrl}/Jugador/eliminarJugador/${id}`, this.httpOptions)
+      .pipe(
+        map(() => true),
+        catchError(this.handleError)
+      );
+  }
+  //Delete api partido
+  deletePartido(id: number): Observable<boolean> {
+    return this.http.delete(`${this.baseUrl}/Partido/eliminarPartido/${id}`, this.httpOptions)
+      .pipe(
+        map(() => true),
         catchError(this.handleError)
       );
   }
