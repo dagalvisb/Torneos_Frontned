@@ -58,7 +58,7 @@ export class ApiService {
   }
   //Get api jugadores by id
   getJugadoresById(id: number): Observable<Jugadores> {
-    return this.http.get<Jugadores>(`${this.baseUrl}/Jugador/verJugadores/${id}`, this.httpOptions)
+    return this.http.get<Jugadores>(`${this.baseUrl}/Jugador/verJugadores?id=${id}`, this.httpOptions)
       .pipe(
         map(Jugador => ({...Jugador})),
         catchError(this.handleError)
@@ -66,7 +66,7 @@ export class ApiService {
   }
   //Get api partidos by id
   getPartidosById(id: number): Observable<Partidos> {
-    return this.http.get<Partidos>(`${this.baseUrl}/Partido/verPartidos/${id}`, this.httpOptions)
+    return this.http.get<Partidos>(`${this.baseUrl}/Partido/verPartidos?id=${id}`, this.httpOptions)
       .pipe(
         map(Partido => ({...Partido})),
         catchError(this.handleError)

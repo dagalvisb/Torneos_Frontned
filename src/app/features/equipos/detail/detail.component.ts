@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { EquiposService } from '../../../services/equipos.service';
 import { CommonModule } from '@angular/common';
 import { Jugadores } from '../../../interfaces/jugadores.interface';
+import { JugadoresService } from '../../../services/jugadores.service';
 
 @Component({
   selector: 'app-detail',
@@ -21,6 +22,7 @@ export class DetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private equipoService: EquiposService,
+    private jugadoresService: JugadoresService,
     private router: Router
   ) {
     this.equipoId = Number(this.route.snapshot.paramMap.get('id'));
@@ -33,18 +35,18 @@ export class DetailComponent implements OnInit {
   getBadgeClass(posicion: string): string {
   const posicionLower = posicion.toLowerCase();
   
-  if (posicionLower.includes('portero') || posicionLower.includes('arquero')) {
-    return 'bg-danger';
-  } else if (posicionLower.includes('defensa')) {
-    return 'bg-primary';
-  } else if (posicionLower.includes('mediocampista') || posicionLower.includes('centrocampista')) {
-    return 'bg-success';
-  } else if (posicionLower.includes('delantero')) {
-    return 'bg-warning text-dark';
-  } else {
-    return 'bg-secondary';
+    if (posicionLower.includes('portero') || posicionLower.includes('arquero')) {
+      return 'bg-danger';
+    } else if (posicionLower.includes('defensa')) {
+      return 'bg-primary';
+    } else if (posicionLower.includes('mediocampista') || posicionLower.includes('centrocampista')) {
+      return 'bg-success';
+    } else if (posicionLower.includes('delantero')) {
+      return 'bg-warning text-dark';
+    } else {
+      return 'bg-secondary';
+    }
   }
-}
 
   loadEquipoYJugadores(): void {
     this.loading = true;
@@ -77,6 +79,19 @@ export class DetailComponent implements OnInit {
         console.error('Error:', error);
       }
     });
+  }
+
+  onDeleteJugador(id: number): void {
+    if (confirm('¿Está seguro de que desea eliminar este jugador?')) {
+      this.jugadoresService.deleteJugador(id).subscribe({
+        next: () => {
+          alert('Jugador eliminado exitosamente');
+        },
+        error: (error) => {
+          alert(`Error al eliminar el producto: ${error.message}`);
+        }
+      });
+    }
   }
 
   onDeleteEquipo(): void {
