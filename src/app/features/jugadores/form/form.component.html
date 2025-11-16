@@ -45,14 +45,17 @@
               <!-- Posición -->
               <div class="col-md-6 mb-3">
                 <label for="posicion" class="form-label">Posición</label>
-                <input
-                  type="text"
+                <select
                   id="posicion"
-                  class="form-control"
+                  class="form-select"
                   formControlName="posicion"
                   [ngClass]="{ 'is-invalid': isFieldInvalid('posicion') }"
-                  placeholder="Ej: Delantero, Mediocampista, etc."
-                />
+                >
+                  <option value="" disabled selected>Seleccione una posición</option>
+                    <option *ngFor="let opcion of posicionOptions" [value]="opcion">
+                        {{ opcion }}
+                    </option>
+                </select>
                 <div *ngIf="isFieldInvalid('posicion')" class="invalid-feedback">
                   {{ getFieldError('posicion') }}
                 </div>

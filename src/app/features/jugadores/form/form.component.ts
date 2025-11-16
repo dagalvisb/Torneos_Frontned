@@ -17,6 +17,7 @@ import { Subscription } from 'rxjs';
   styleUrl: './form.component.css',
 })
 export class FormComponent implements OnInit {
+  posicionOptions: string[] = ['Portero', 'Defensa', 'Mediocampista', 'Delantero'];
   jugadorForm: FormGroup;
   isEditMode = false;
   loading = false;
