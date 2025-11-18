@@ -53,7 +53,23 @@ export class ListComponent implements OnInit, OnDestroy {
     );
   }
 
-  private cargarNombresEquipos(jugadores: Jugadores[]): void {
+  getBadgeClass(posicion: string): string {
+  const posicionLower = posicion.toLowerCase();
+  
+    if (posicionLower.includes('portero') || posicionLower.includes('arquero')) {
+      return 'bg-danger';
+    } else if (posicionLower.includes('defensa')) {
+      return 'bg-primary';
+    } else if (posicionLower.includes('mediocampista') || posicionLower.includes('centrocampista')) {
+      return 'bg-success';
+    } else if (posicionLower.includes('delantero')) {
+      return 'bg-warning text-dark';
+    } else {
+      return 'bg-secondary';
+    }
+  }
+
+  public cargarNombresEquipos(jugadores: Jugadores[]): void {
     const equipoIds = [...new Set(jugadores.map(j => j.equipoId))]; // IDs únicos
     
     if (equipoIds.length === 0) return;

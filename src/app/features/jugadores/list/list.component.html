@@ -44,7 +44,7 @@
     <div class="card-body p-0">
       <div class="table-responsive p-0">
         <table class="table">
-          <thead class="table-dark">
+          <thead class="table-success">
             <tr>
                 <th>ID</th>
                 <th>Nombre</th>
@@ -71,12 +71,17 @@
               @for (Jugador of filteredJugadores; track Jugador.id) {
                 <tr>
                     <td>
-                        <span class="badge bg-secondary">{{ Jugador.id }}</span>
+                        <span class="badge bg-success">{{ Jugador.id }}</span>
                     </td>
                     <td>
                         <strong>{{ Jugador.nombre }}</strong>
                     </td>
-                    <td>{{ Jugador.posicion }}</td>
+                    <td>
+                      <span class="badge" 
+                          [class]="getBadgeClass(Jugador.posicion)">
+                      {{ Jugador.posicion }}
+                    </span>
+                    </td>
                     <td>{{ Jugador.edad }}</td>
                     <td>{{ getEquipoNombre(Jugador.equipoId) }}</td>                  
                     <td>

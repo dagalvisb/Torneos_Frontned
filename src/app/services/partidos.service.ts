@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, Observable, of, tap, throwError, map } from 'rxjs';
 import { Partidos } from '../interfaces/partidos.interface';
 import { ApiService } from './api.service';
+import { Equipos } from '../interfaces/equipos.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -37,14 +38,14 @@ export class PartidosService {
 
   // Obtener nombre del equipo por ID
   getEquipoNombre(equipoId: number): Observable<string> {
-    return this.apiService.getEquiposById(equipoId).pipe(
-      map(equipo => equipo.nombre),
-      catchError(error => {
-        console.error('Error obteniendo equipo:', error);
-        return of('Equipo no disponible');
-      })
-    );
-  }
+  return this.apiService.getEquiposById(equipoId).pipe(
+    map(equipo => equipo.nombre),
+    catchError(error => {
+      console.error('Error obteniendo equipo:', error);
+      return of('Equipo no disponible');
+    })
+  );
+}
 
   //obtener todos los partidos
   getPartidos(): Observable<Partidos[]> {
@@ -101,6 +102,15 @@ export class PartidosService {
         this.setError(error.message);
         this.setLoading(false);
         return throwError(() => error);
+      })
+    );
+  }
+
+  getEquipos(): Observable<Equipos[]> {
+    return this.apiService.getEquipos().pipe(
+      catchError(error => {
+        console.error('Error obteniendo equipos:', error);
+        return of([]);
       })
     );
   }

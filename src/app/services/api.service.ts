@@ -33,6 +33,7 @@ export class ApiService {
         catchError(this.handleError)
       );
   }
+
   //Get api jugadores by equipo id
   getJugadoresByEquipoId(equipoId: number): Observable<Jugadores[]> {
     return this.http.get<Jugadores[]>(`${this.baseUrl}/Equipo/jugadoresEquipo/${equipoId}`, this.httpOptions)

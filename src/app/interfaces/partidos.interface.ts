@@ -1,8 +1,8 @@
 export interface Partidos {
   id: number;
+  fecha: Date; // ISO date string
   equipoLocalId: number;
   equipoVisitanteId: number;
-  fecha: Date; // ISO date string
   golesLocal: number;
   golesVisitante: number;
 }
