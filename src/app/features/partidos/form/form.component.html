@@ -17,7 +17,7 @@
 
       <!-- Card del formulario -->
       <div class="card shadow">
-        <div class="card-header" [ngClass]="isEditMode ? 'bg-warning text-dark' : 'bg-success text-white'">
+        <div class="card-header" [ngClass]="isEditMode ? 'bg-success text-white' : 'bg-success text-white'">
           <h4 class="mb-0">
             <i class="bi me-2" [ngClass]="isEditMode ? 'bi-pencil-square' : 'bi-plus-circle'"></i>
             {{ isEditMode ? 'Editar Partido' : 'Crear Nuevo Partido' }}
@@ -171,14 +171,7 @@
                 <div class="d-flex gap-2 justify-content-end">
                   <button
                     type="button"
-                    class="btn btn-outline-secondary"
-                    (click)="onReset()"
-                  >
-                    <i class="bi bi-arrow-clockwise me-1"></i>Limpiar
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-outline-danger"
+                    class="btn btn-secondary"
                     routerLink="/partidos"
                   >
                     <i class="bi bi-x-circle me-1"></i>Cancelar
@@ -196,21 +189,6 @@
               </div>
             </div>
           </form>
-        </div>
-      </div>
-
-      <!-- Información adicional -->
-      <div *ngIf="!loadingEquipos" class="card mt-4">
-        <div class="card-body">
-          <h6>
-            <i class="bi bi-info-circle me-2"></i>Información importante
-          </h6>
-          <ul class="mb-0">
-            <li>Selecciona equipos diferentes para local y visitante</li>
-            <li>La fecha y hora deben ser futuras para nuevos partidos</li>
-            <li>Los goles deben ser números enteros no negativos</li>
-            <li>Total de equipos disponibles: {{ equipos.length }}</li>
-          </ul>
         </div>
       </div>
     </div>

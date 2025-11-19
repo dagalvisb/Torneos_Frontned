@@ -121,6 +121,13 @@
               <div class="card-footer bg-transparent">
                 <div class="d-flex gap-2 justify-content-end">
                   <button 
+                    [routerLink]="['/partidos', partido.id]" 
+                    class="btn btn-success btn-sm"
+                    [title]="'Editar partido ' + partido.id"
+                  >
+                    <i class="bi bi-pencil-square me-1"></i>Detalles
+                  </button>
+                  <button 
                     [routerLink]="['/partidos/edit', partido.id]" 
                     class="btn btn-warning btn-sm"
                     [title]="'Editar partido ' + partido.id"
@@ -170,7 +177,7 @@
           <p class="text-muted">
             No hay partidos que coincidan con "{{ searchQuery }}"
           </p>
-          <button (click)="onClearSearch()" class="btn btn-outline-primary">
+          <button (click)="onClearSearch()" class="btn btn-success">
             <i class="bi bi-arrow-left me-1"></i>Ver todos los partidos
           </button>
         </div>
