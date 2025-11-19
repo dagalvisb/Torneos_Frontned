@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ApiConfig } from './api.config';
+import { API_CONFIG } from './api.config';
 
 describe('ApiConfig', () => {
-  let service: ApiConfig;
+  let service: typeof API_CONFIG;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(ApiConfig);
+    // API_CONFIG is a plain exported config object, not an Angular injection token/provider.
+    service = API_CONFIG;
   });
 
   it('should be created', () => {
