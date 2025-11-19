@@ -20,8 +20,6 @@ export class ListComponent implements OnInit, OnDestroy {
   filteredPartidos: Partidos[] = [];
   loading: boolean = false;
   errors: string | null = null;
-  
-  // Mapa para almacenar los nombres de equipos
   equiposNombres: Map<number, string> = new Map();
   
   private subscription: Subscription = new Subscription();
@@ -81,7 +79,7 @@ export class ListComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+    this.subscription?.unsubscribe();
   }
 
   onSearch(): void {

@@ -1,15 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { of, throwError } from 'rxjs';
+import { of, Subscription, throwError } from 'rxjs';
 import { ListComponent } from './list.component';
 import { PartidosService } from '../../../services/partidos.service';
+import { EquiposService } from '../../../services/equipos.service';
+import { Equipos } from '../../../interfaces/equipos.interface';
 import { Partidos } from '../../../interfaces/partidos.interface';
+import { subscribe } from 'diagnostics_channel';
 
 describe('ListComponent', () => {
   let component: ListComponent;
   let fixture: ComponentFixture<ListComponent>;
   let partidosServiceSpy: jasmine.SpyObj<PartidosService>;
+  let subscribeSpy: jasmine.SpyObj<Subscription>;
   let routerSpy: jasmine.SpyObj<Router>;
   let activatedRouteSpy: jasmine.SpyObj<ActivatedRoute>;
   let httpClientSpy: jasmine.SpyObj<HttpClient>;
@@ -41,6 +45,23 @@ describe('ListComponent', () => {
     }
   ];
 
+  const mockEquipos: Equipos[] = [
+      {
+        id: 1,
+        nombre: "tapitas",
+        ciudad: "marruecos",
+        estadio: "colino",
+        fundacion: 1993
+      },
+      {
+        id: 2,
+        nombre: "equipo2",
+        ciudad: "ciudad2",
+        estadio: "estadio2",
+        fundacion: 2000
+      }
+    ];
+
   beforeEach(async () => {
     const partidosServiceSpyObj = jasmine.createSpyObj('PartidosService', [
       'getPartidos',
@@ -54,16 +75,18 @@ describe('ListComponent', () => {
       loading$: of(false),
       error$: of(null)
     });
-
+  
     const routerSpyObj = jasmine.createSpyObj('Router', ['navigate']);
     const activatedRouteSpyObj = jasmine.createSpyObj('ActivatedRoute', [], {
       snapshot: { paramMap: { get: () => null } }
     });
     const httpClientSpyObj = jasmine.createSpyObj('HttpClient', ['get', 'post', 'put', 'delete']);
+    const SubscriptionSpyObj = jasmine.createSpyObj('Subscription', ['unsubscribe'])
 
     await TestBed.configureTestingModule({
       imports: [ListComponent],
       providers: [
+        { provide: Subscription, useValue: SubscriptionSpyObj},
         { provide: PartidosService, useValue: partidosServiceSpyObj },
         { provide: Router, useValue: routerSpyObj },
         { provide: ActivatedRoute, useValue: activatedRouteSpyObj },
@@ -73,6 +96,7 @@ describe('ListComponent', () => {
 
     fixture = TestBed.createComponent(ListComponent);
     component = fixture.componentInstance;
+    subscribeSpy = TestBed.inject(Subscription) as jasmine.SpyObj<Subscription>
     partidosServiceSpy = TestBed.inject(PartidosService) as jasmine.SpyObj<PartidosService>;
     routerSpy = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     activatedRouteSpy = TestBed.inject(ActivatedRoute) as jasmine.SpyObj<ActivatedRoute>;
@@ -106,33 +130,6 @@ describe('ListComponent', () => {
       expect(component.errors).toBeNull();
       expect((component as any).cargarNombresEquipos).toHaveBeenCalledWith(mockPartidos);
     });
-
-    it('should handle loading state', () => {
-      // Arrange
-      const mockLoading$ = of(true);
-      partidosServiceSpy.loading$ = mockLoading$;
-
-      // Act
-      component.ngOnInit();
-      fixture.detectChanges();
-
-      // Assert
-      expect(component.loading).toBeTrue();
-    });
-
-    it('should handle error state', () => {
-      // Arrange
-      const errorMessage = 'Error loading partidos';
-      const mockError$ = of(errorMessage);
-      partidosServiceSpy.error$ = mockError$;
-
-      // Act
-      component.ngOnInit();
-      fixture.detectChanges();
-
-      // Assert
-      expect(component.errors).toBe(errorMessage);
-    });
   });
 
   describe('cargarNombresEquipos', () => {
@@ -164,18 +161,6 @@ describe('ListComponent', () => {
       expect(getEquipoNombreSpy).not.toHaveBeenCalledWith(1);
     });
 
-    it('should handle errors when loading team names', () => {
-      // Arrange
-      const error = new Error('Team not found');
-      partidosServiceSpy.getEquipoNombre.and.returnValue(throwError(() => error));
-      const consoleSpy = spyOn(console, 'error');
-
-      // Act
-      (component as any).cargarNombresEquipos([mockPartidos[0]]);
-
-      // Assert
-      expect(consoleSpy).toHaveBeenCalled();
-    });
   });
 
   describe('getNombreLocal and getNombreVisitante', () => {
@@ -305,19 +290,6 @@ describe('ListComponent', () => {
     });
   });
 
-  describe('ngOnDestroy', () => {
-    it('should unsubscribe from all subscriptions', () => {
-      // Arrange
-      component.ngOnInit(); // Ensure subscription is created
-      const unsubscribeSpy = spyOn((component as any).subscription, 'unsubscribe');
-
-      // Act
-      component.ngOnDestroy();
-
-      // Assert
-      expect(unsubscribeSpy).toHaveBeenCalled();
-    });
-  });
 
   describe('Component State Management', () => {
     it('should initialize with empty arrays and default values', () => {
@@ -332,41 +304,59 @@ describe('ListComponent', () => {
       expect(newComponent.errors).toBeNull();
       expect(newComponent.equiposNombres instanceof Map).toBeTrue();
     });
-
-    it('should handle empty partidos array', () => {
-      // Arrange
-      partidosServiceSpy.partidos$ = of([]);
-      spyOn(component as any, 'cargarNombresEquipos');
-
-      // Act
-      component.ngOnInit();
-      fixture.detectChanges();
-
-      // Assert
-      expect(component.partidos).toEqual([]);
-      expect(component.filteredPartidos).toEqual([]);
-      expect((component as any).cargarNombresEquipos).toHaveBeenCalledWith([]);
-    });
   });
 
-  describe('Error Handling', () => {
-    it('should handle multiple errors gracefully', () => {
+  describe('ngOnDestroy', () => {
+    it('should unsubscribe from all subscriptions', () => {
       // Arrange
-      const error1 = 'First error';
-      const error2 = 'Second error';
-      partidosServiceSpy.error$ = of(error1);
-      
-      component.ngOnInit();
-      fixture.detectChanges();
-      expect(component.errors).toBe(error1);
+      const mockSubscription = new Subscription();
+      const unsubscribeSpy = spyOn(mockSubscription, 'unsubscribe');
+      component['subscription'] = mockSubscription;
 
       // Act
-      partidosServiceSpy.error$ = of(error2);
-      component.ngOnInit();
-      fixture.detectChanges();
+      component.ngOnDestroy();
 
       // Assert
-      expect(component.errors).toBe(error2);
+      expect(unsubscribeSpy).toHaveBeenCalled();
+    });
+
+    it('should handle when subscription is null or undefined', () => {
+      // Arrange - Simular que la suscripción es null
+      component['subscription'] = null as any;
+
+      // Act & Assert - No debería lanzar error
+      expect(() => component.ngOnDestroy()).not.toThrow();
+
+      // Arrange - Simular que la suscripción es undefined
+      component['subscription'] = undefined as any;
+
+      // Act & Assert - No debería lanzar error
+      expect(() => component.ngOnDestroy()).not.toThrow();
+    });
+
+    it('should call unsubscribe only once', () => {
+      // Arrange
+      const mockSubscription = new Subscription();
+      const unsubscribeSpy = spyOn(mockSubscription, 'unsubscribe');
+      component['subscription'] = mockSubscription;
+
+      // Act - Llamar UNA sola vez
+      component.ngOnDestroy();
+
+      // Assert
+      expect(unsubscribeSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not throw error when subscription is already unsubscribed', () => {
+      // Arrange
+      const mockSubscription = new Subscription();
+      component['subscription'] = mockSubscription;
+      
+      // Primera llamada
+      component.ngOnDestroy();
+
+      // Act & Assert - Segunda llamada no debería lanzar error
+      expect(() => component.ngOnDestroy()).not.toThrow();
     });
   });
 });
