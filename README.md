@@ -1,59 +1,65 @@
-# ParcialFrontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
 
-## Development server
+puedes clonar el repositorio usando los comandos en el bash
 
-To start a local development server, run:
+```bash
+git clone https://github.com/dagalvisb/Proyecto_Torneos.git
+```
+
+aqui descargaras el Frontend y el backend en 2 carpetas diferentes especificadas cada una con el respectivo nombre.
+
+- El Frontend es recomendable abrirlo en Visual Studi Code
+
+luego de abrir el Frontend deberemos descargar las dependencias usando 
+```bash
+npm Install
+```
+para iniciar el Frontenn:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- El Backend es recomendable abrirlo en Visual Studio 2022
 
-## Code scaffolding
+Este proyecto usa una DB de Postgres, por lo tanto deberemos crear nuestra base de datos con el nombre "TorneosDb",
+puede ser en PgAdmin 4 o en DBeaver, o el Framework de tu preferencia.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+En el appsettings.json deberas poner la contraseña de tu postgres en el espacio que dice "Tu contraseña" la otra informacion quedara igual, a no ser que tu Username no sea "postgres" en el caso de que no sea, poner tu Username en el espacio "Username"
 
-```bash
-ng generate component component-name
-```
+luego de esto en el powershel del Visual Studio deberemos hacer el "update-database" para generar la base de datos.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+En la Carpeta Database/StoredProcedures encontraran 3 procedimientos almacenados los cuales deberemos iniciar en el Framework.
 
-```bash
-ng generate --help
-```
 
-## Building
 
-To build the project run:
+cuando el servicio este corriendo, abrir el navegador en `http://localhost:4200/`. la aplicasion se activara automaticamente
 
-```bash
-ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- para ejecutar los Test Unitarios del Frontend usamios [Karma](https://karma-runner.github.io) usando el siguiente comando:
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+solo hay Unit test en las siguientes rutas
 
 ```bash
-ng test
+ng test --include='src\app\features\equipos\detail\detail.component.spec.ts'
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
 
 ```bash
-ng e2e
+ng test --include='src\app\features\jugadores\form\form.component.spec.ts'
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+```bash
+ng test --include='src\app\features\partidos\list\list.component.spec.ts'
+```
 
-## Additional Resources
+- para ejecutar el Test del Backend solo debemos darle click derecho en el unit test del back y Ejecutarlo.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- para detener el proyecto usamos:
+
+Ctrl + C en el Terminarl del Frontend
+
+Ctrl + C en la Terminal que genera el Backend 
+
+
+
+
