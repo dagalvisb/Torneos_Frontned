@@ -4,7 +4,8 @@ export const API_CONFIG = {
     
     partidos: '/Partido',
     equipos: '/Equipo',
-    jugadores: '/Jugador'
+    jugadores: '/Jugador',
+    posiciones: '/Posicion'
      
   },
   headers: {

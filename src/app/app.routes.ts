@@ -28,6 +28,12 @@ export const routes: Routes = [
             import('./features/partidos/partidos.routes').then(m => m.PARTIDOS_ROUTES),
     },
 
+    {
+        path: 'posiciones',
+        loadChildren: () =>
+            import('./features/posiciones/posiciones.routes').then(m => m.POSICIONES_ROUTES),
+    },
+
     // 404 standalone
     {
         path: '**',

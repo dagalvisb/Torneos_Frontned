@@ -1,0 +1,83 @@
+<div class="container py-4">
+  <div class="t-page-header">
+    <div>
+      <h2 class="mb-1">Tabla de Posiciones</h2>
+      <p class="text-muted mb-0">Clasificación del torneo</p>
+    </div>
+    <button class="btn btn-outline-success" (click)="onRefresh()">
+      Actualizar
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-success" role="status">
+      <span class="visually-hidden">Calculando...</span>
+    </div>
+    <p class="mt-2 text-muted small">Calculando posiciones...</p>
+  </div>
+
+  <div *ngIf="!loading && posiciones.length === 0" class="text-center py-5">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">🏆</div>
+    <h5 class="text-muted">No hay datos para mostrar</h5>
+    <p class="text-muted mb-0">Agrega equipos y partidos para ver la tabla de posiciones.</p>
+  </div>
+
+  <div *ngIf="!loading && posiciones.length > 0" class="card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 t-pos-table">
+          <thead class="table-light">
+            <tr>
+              <th class="ps-3" style="width: 60px;">#</th>
+              <th>Equipo</th>
+              <th class="text-center">PJ</th>
+              <th class="text-center">PG</th>
+              <th class="text-center">PE</th>
+              <th class="text-center">PP</th>
+              <th class="text-center">GF</th>
+              <th class="text-center">GC</th>
+              <th class="text-center">DG</th>
+              <th class="text-center pe-3" style="width: 80px;">PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let pos of posiciones; let i = index"
+                [class]="getPosicionClass(i)">
+              <td class="ps-3 fw-bold fs-5">
+                {{ i + 1 }}
+                <span *ngIf="getMedal(i)" class="ms-1">{{ getMedal(i) }}</span>
+              </td>
+              <td class="fw-semibold">{{ pos.equipoNombre }}</td>
+              <td class="text-center">{{ pos.pj }}</td>
+              <td class="text-center text-success fw-medium">{{ pos.pg }}</td>
+              <td class="text-center text-warning fw-medium">{{ pos.pe }}</td>
+              <td class="text-center text-danger fw-medium">{{ pos.pp }}</td>
+              <td class="text-center fw-medium">{{ pos.gf }}</td>
+              <td class="text-center fw-medium">{{ pos.gc }}</td>
+              <td class="text-center fw-bold" [class.text-success]="pos.dg > 0"
+                  [class.text-danger]="pos.dg < 0"
+                  [class.text-muted]="pos.dg === 0">
+                {{ pos.dg > 0 ? '+' : '' }}{{ pos.dg }}
+              </td>
+              <td class="text-center pe-3">
+                <span class="badge t-pts-badge">{{ pos.puntos }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && posiciones.length > 0" class="mt-3">
+    <div class="d-flex gap-4 justify-content-center small text-muted flex-wrap">
+      <span><span class="fw-medium text-success">PG</span> = Ganados</span>
+      <span><span class="fw-medium text-warning">PE</span> = Empatados</span>
+      <span><span class="fw-medium text-danger">PP</span> = Perdidos</span>
+      <span><span class="fw-medium">GF</span> = Goles a favor</span>
+      <span><span class="fw-medium">GC</span> = Goles en contra</span>
+      <span><span class="fw-medium">DG</span> = Diferencia</span>
+      <span><span class="fw-medium">PTS</span> = Puntos (3 x PG + PE)</span>
+    </div>
+  </div>
+</div>

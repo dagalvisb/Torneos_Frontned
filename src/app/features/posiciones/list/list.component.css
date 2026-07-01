@@ -1,0 +1,55 @@
+.t-pos-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.t-pos-table td {
+  font-size: 0.925rem;
+}
+
+.t-pos-table tr.pos-1 {
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.t-pos-table tr.pos-1 td:first-child {
+  color: var(--color-gold);
+}
+
+.t-pos-table tr.pos-2 {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.t-pos-table tr.pos-2 td:first-child {
+  color: #64748B;
+}
+
+.t-pos-table tr.pos-3 {
+  background: rgba(180, 83, 9, 0.04);
+}
+
+.t-pos-table tr.pos-3 td:first-child {
+  color: #92400E;
+}
+
+.t-pts-badge {
+  background: var(--color-pitch);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.35em 0.75em;
+  border-radius: 0.5rem;
+  min-width: 40px;
+}
+
+@media (max-width: 640px) {
+  .t-pos-table {
+    font-size: 0.85rem;
+  }
+
+  .t-pos-table th, .t-pos-table td {
+    padding: 0.4rem 0.3rem;
+  }
+}

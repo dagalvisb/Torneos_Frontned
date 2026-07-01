@@ -5,6 +5,7 @@ import { catchError, map } from 'rxjs';
 import { Equipos } from '../interfaces/equipos.interface';
 import { Jugadores } from '../interfaces/jugadores.interface';
 import { Partidos } from '../interfaces/partidos.interface';
+import { PosicionEquipo } from '../interfaces/posiciones.interface';
 import { API_CONFIG } from './api.config';
 
 @Injectable({
@@ -164,6 +165,13 @@ export class ApiService {
     return this.http.delete(`${this.baseUrl}/Jugador/EliminarJugador?id=${id}`, this.httpOptions)
       .pipe(
         map(() => true),
+        catchError(this.handleError)
+      );
+  }
+  //Get api posiciones
+  getPosiciones(): Observable<PosicionEquipo[]> {
+    return this.http.get<PosicionEquipo[]>(`${this.baseUrl}/Posicion/tablaPosiciones`, this.httpOptions)
+      .pipe(
         catchError(this.handleError)
       );
   }
