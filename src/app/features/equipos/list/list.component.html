@@ -1,15 +1,12 @@
-<div class="container-fluid mt-4">
-  <!-- Header con botón de crear -->
-  <div class="row mb-4">
-    <div class="col-md-6">
-      <h2 class="mb-0">Equipos Inscritos</h2>
-      <p class="text-muted">Administrador de Equipos</p>
+<div class="container py-4">
+  <div class="t-page-header">
+    <div>
+      <h2 class="mb-1">Equipos</h2>
+      <p class="text-muted mb-0">Equipos inscritos en el torneo</p>
     </div>
-    <div class="col-md-6 text-end">
-      <a routerLink="/equipos/create" class="btn btn-success">
-        <i class="fas fa-plus"></i> Nuevo Equipo
-      </a>
-    </div>
+    <a routerLink="/equipos/create" class="btn btn-success">
+      + Nuevo Equipo
+    </a>
   </div>
 
   <div class="row mb-4">
@@ -17,58 +14,81 @@
       <div class="input-group">
         <input
           type="text"
-          class="form-control"
-          placeholder="Buscar Equipo por nombre o estadio..."
+          class="form-control t-search"
+          placeholder="Buscar por nombre o estadio..."
           [(ngModel)]="searchQuery"
           (keyup.enter)="onSearch()"
         />
         <button class="btn btn-outline-secondary" type="button" (click)="onSearch()">
-          <i class="fas fa-search"></i> Buscar
+          Buscar
         </button>
         <button class="btn btn-outline-secondary" type="button" (click)="onClearSearch()">
-          <i class="fas fa-times"></i> Limpiar
+          Limpiar
         </button>
       </div>
     </div>
     <div class="col-md-6 text-end">
       <span class="badge bg-success">
-        {{ filteredEquipos.length }} Inscripcion(es) encontrada(s)
+        {{ filteredEquipos.length }} equipo(s)
       </span>
     </div>
   </div>
 
-    <div class="row">
-    
-    <!-- Usando *ngIf para la condición -->
-    <div *ngIf="filteredEquipos.length === 0; else equiposList" class="mb-3 mb-sm-0">
-        <div class="card text-center p-4">
-            <div class="card-bpdy">
-                <h5 class="card-title">No hay equipos inscritos</h5>
-                <a [routerLink]="['/equipos/create']" class="btn btn-success">Inscribir un equipo</a>
-            </div>
-        </div>
+  @if (filteredEquipos.length === 0) {
+    <div class="text-center py-5">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">👥</div>
+      <h5 class="text-muted">No hay equipos inscritos</h5>
+      <p class="text-muted mb-3">Comienza inscribiendo el primer equipo.</p>
+      <a routerLink="/equipos/create" class="btn btn-success">Inscribir un equipo</a>
     </div>
-
-    <!-- Template para cuando hay equipos -->
-    <ng-template #equiposList>
-        <div *ngFor="let Equipo of filteredEquipos" class="col-sm-4 mb-3 mb-sm-0">
-            <div class="card m-2">
-                <div class="card-body">
-                    <h4 class="card-title">{{ Equipo.nombre }}</h4>
-                    <p class="card-text">Ciudad: {{ Equipo.ciudad }}</p>
-                    <p class="card-text">Estadio: {{ Equipo.estadio }}</p>
-                    <p class="card-text">Año de fundación: {{ Equipo.fundacion }}</p>
-                    <a [routerLink]="['/equipos', Equipo.id]"
-                    class="btn btn-success m-1"
-                    title="Ver detalles">Jugadores</a>
-                    <a [routerLink]="['/equipos/edit', Equipo.id]"
-                    class="btn btn-warning m-1"
-                    title="Editar">Editar</a>
-                    <a class="btn btn-danger m-1"
-                    (click)="onDeleteEquipo(+Equipo.id)"
-                    title="Eliminar">Eliminar</a>
+  } @else {
+    <div class="row g-4">
+      @for (Equipo of filteredEquipos; track Equipo.id) {
+        <div class="col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                  <h5 class="card-title mb-1 fw-bold">{{ Equipo.nombre }}</h5>
+                  <span class="badge bg-success bg-opacity-10 text-success fw-normal">
+                    ID {{ Equipo.id }}
+                  </span>
                 </div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-2 text-muted small">
+                  <span style="width: 20px; display: inline-block;">📍</span>
+                  <span>{{ Equipo.ciudad }}</span>
+                </div>
+                <div class="d-flex align-items-center mb-2 text-muted small">
+                  <span style="width: 20px; display: inline-block;">🏟️</span>
+                  <span>{{ Equipo.estadio }}</span>
+                </div>
+                <div class="d-flex align-items-center text-muted small">
+                  <span style="width: 20px; display: inline-block;">📅</span>
+                  <span>Fundado en {{ Equipo.fundacion }}</span>
+                </div>
+              </div>
             </div>
+            <div class="card-footer bg-transparent border-top-0 pt-0">
+              <div class="d-flex gap-2">
+                <a [routerLink]="['/equipos', Equipo.id]"
+                  class="btn btn-outline-success btn-sm flex-fill">
+                  Jugadores
+                </a>
+                <a [routerLink]="['/equipos/edit', Equipo.id]"
+                  class="btn btn-outline-warning btn-sm flex-fill">
+                  Editar
+                </a>
+                <a class="btn btn-outline-danger btn-sm flex-fill"
+                  (click)="onDeleteEquipo(+Equipo.id)">
+                  Eliminar
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-    </ng-template>
+      }
+    </div>
+  }
 </div>

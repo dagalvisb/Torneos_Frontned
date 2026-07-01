@@ -1,0 +1,74 @@
+.t-navbar {
+  background: var(--color-nav-bg);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.t-navbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 60px;
+  gap: 2rem;
+}
+
+.t-navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-nav-text);
+  font-weight: 700;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
+.t-navbar-brand:hover {
+  color: var(--color-nav-text);
+  text-decoration: none;
+}
+
+.t-navbar-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.t-navbar-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.t-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.t-nav-link {
+  color: var(--color-nav-text);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  font-size: 0.925rem;
+  transition: background 0.15s, color 0.15s;
+  opacity: 0.85;
+}
+
+.t-nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-nav-text);
+  text-decoration: none;
+  opacity: 1;
+}
+
+.t-nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-gold);
+  opacity: 1;
+  font-weight: 600;
+}

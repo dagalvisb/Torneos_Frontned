@@ -1,116 +1,73 @@
-<div class="container mt-4">
+<div class="container py-4">
   <div class="row justify-content-center">
-    <div class="col-md-8">
+    <div class="col-md-8 col-lg-6">
+      <a routerLink="/jugadores" class="text-muted text-decoration-none mb-3 d-inline-block small">
+        ← Volver a jugadores
+      </a>
+
       <div class="card">
-        <div class="card-header bg-success text-white">
-          <h3 class="mb-0">
-            {{ isEditMode ? 'Editar Jugador' : 'Crear Nuevo Jugador' }}
-          </h3>
+        <div class="card-header">
+          <h4 class="mb-0 fw-bold">
+            {{ isEditMode ? 'Editar Jugador' : 'Nuevo Jugador' }}
+          </h4>
         </div>
+
         <div class="card-body">
-          
-          <!-- Loading -->
-          <div *ngIf="loading" class="text-center">
-            <div class="spinner-border text-primary" role="status">
+          <div *ngIf="loading" class="text-center py-4">
+            <div class="spinner-border text-success" role="status">
               <span class="visually-hidden">Cargando...</span>
             </div>
-            <p class="mt-2">Cargando...</p>
+            <p class="mt-2 text-muted small">Cargando...</p>
           </div>
 
-          <!-- Error -->
-          <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+          <div *ngIf="error" class="alert alert-danger py-2 small" role="alert">
             <strong>Error:</strong> {{ error }}
-            <button type="button" class="btn-close" (click)="onClearError()" aria-label="Cerrar" title="Cerrar"></button>
+            <button type="button" class="btn-close float-end" (click)="onClearError()" title="Cerrar"></button>
           </div>
 
           <form [formGroup]="jugadorForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
             <div class="row">
-              
-              <!-- Nombre -->
               <div class="col-md-6 mb-3">
-                <label for="nombre" class="form-label">Nombre</label>
-                <input
-                  type="text"
-                  id="nombre"
-                  class="form-control"
-                  formControlName="nombre"
+                <label for="nombre" class="form-label fw-medium">Nombre</label>
+                <input type="text" id="nombre" class="form-control" formControlName="nombre"
                   [ngClass]="{ 'is-invalid': isFieldInvalid('nombre') }"
-                  placeholder="Ingrese el nombre del jugador"
-                />
-                <div *ngIf="isFieldInvalid('nombre')" class="invalid-feedback">
-                  {{ getFieldError('nombre') }}
-                </div>
+                  placeholder="Nombre del jugador">
+                <div *ngIf="isFieldInvalid('nombre')" class="invalid-feedback">{{ getFieldError('nombre') }}</div>
               </div>
 
-              <!-- Posición -->
               <div class="col-md-6 mb-3">
-                <label for="posicion" class="form-label">Posición</label>
-                <select
-                  id="posicion"
-                  class="form-select"
-                  formControlName="posicion"
-                  [ngClass]="{ 'is-invalid': isFieldInvalid('posicion') }"
-                >
-                  <option value="" disabled selected>Seleccione una posición</option>
-                    <option *ngFor="let opcion of posicionOptions" [value]="opcion">
-                        {{ opcion }}
-                    </option>
+                <label for="posicion" class="form-label fw-medium">Posición</label>
+                <select id="posicion" class="form-select" formControlName="posicion"
+                  [ngClass]="{ 'is-invalid': isFieldInvalid('posicion') }">
+                  <option value="" disabled selected>Seleccione posición</option>
+                  <option *ngFor="let opcion of posicionOptions" [value]="opcion">{{ opcion }}</option>
                 </select>
-                <div *ngIf="isFieldInvalid('posicion')" class="invalid-feedback">
-                  {{ getFieldError('posicion') }}
-                </div>
+                <div *ngIf="isFieldInvalid('posicion')" class="invalid-feedback">{{ getFieldError('posicion') }}</div>
               </div>
 
-              <!-- Edad -->
               <div class="col-md-6 mb-3">
-                <label for="edad" class="form-label">Edad</label>
-                <input
-                  type="number"
-                  id="edad"
-                  class="form-control"
-                  formControlName="edad"
+                <label for="edad" class="form-label fw-medium">Edad</label>
+                <input type="number" id="edad" class="form-control" formControlName="edad"
                   [ngClass]="{ 'is-invalid': isFieldInvalid('edad') }"
-                  placeholder="Edad del jugador"
-                  min="16"
-                  max="50"
-                />
-                <div *ngIf="isFieldInvalid('edad')" class="invalid-feedback">
-                  {{ getFieldError('edad') }}
-                </div>
+                  placeholder="Edad" min="16" max="50">
+                <div *ngIf="isFieldInvalid('edad')" class="invalid-feedback">{{ getFieldError('edad') }}</div>
               </div>
 
-              <!-- Equipo -->
               <div class="col-md-6 mb-3">
-                <label for="equipoId" class="form-label">Equipo</label>
-                <select
-                  id="equipoId"
-                  class="form-select"
-                  formControlName="equipoId"
-                  [ngClass]="{ 'is-invalid': isFieldInvalid('equipoId') }"
-                >
+                <label for="equipoId" class="form-label fw-medium">Equipo</label>
+                <select id="equipoId" class="form-select" formControlName="equipoId"
+                  [ngClass]="{ 'is-invalid': isFieldInvalid('equipoId') }">
                   <option value="" disabled selected>Seleccione un equipo</option>
-                  <option *ngFor="let equipo of equipos" [value]="equipo.id">
-                    {{ equipo.nombre }}
-                  </option>
+                  <option *ngFor="let equipo of equipos" [value]="equipo.id">{{ equipo.nombre }}</option>
                 </select>
-                <div *ngIf="isFieldInvalid('equipoId')" class="invalid-feedback">
-                  {{ getFieldError('equipoId') }}
-                </div>
+                <div *ngIf="isFieldInvalid('equipoId')" class="invalid-feedback">{{ getFieldError('equipoId') }}</div>
               </div>
+            </div>
 
-            </div>  
-            
-            <!-- Botones -->
-            <div class="d-flex gap-2 justify-content-end">
-              <button type="button" class="btn btn-secondary" (click)="onCancel()">
-                Cancelar
-              </button>
-              <button 
-                type="submit" 
-                class="btn btn-success" 
-                [disabled]="jugadorForm.invalid || loading"
-              >
-                {{ isEditMode ? 'Actualizar' : 'Crear' }} Jugador
+            <div class="d-flex gap-2 justify-content-end mt-2">
+              <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">Cancelar</button>
+              <button type="submit" class="btn btn-success" [disabled]="jugadorForm.invalid || loading">
+                {{ isEditMode ? 'Actualizar Jugador' : 'Crear Jugador' }}
               </button>
             </div>
           </form>

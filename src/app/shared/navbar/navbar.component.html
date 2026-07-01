@@ -1,15 +1,19 @@
-
-<nav class="navbar text-bg-success">
-  <form class="container-fluid justify-content-start">
-    <a class="navbar-brand text-light" href="#">Torneos</a>
-    <button class="btn btn-outline-light me-2" type="button">
-      <a routerLink="/equipos" routerLinkActive="active" class="nav-link">Equipos</a>
-    </button>
-    <button class="btn btn-outline-light me-2" type="button">
-      <a routerLink="/jugadores" routerLinkActive="active" class="nav-link">Jugadores</a>
-    </button>
-    <button class="btn btn-outline-light me-2" type="button">
-      <a routerLink="/partidos" routerLinkActive="active" class="nav-link">Partidos</a>
-    </button>
-  </form>
+<nav class="t-navbar">
+  <div class="t-navbar-inner">
+    <a class="t-navbar-brand" routerLink="/home">
+      <span class="t-navbar-icon">⚽</span>
+      <span class="t-navbar-title">Gestión de Torneos</span>
+    </a>
+    <div class="t-navbar-links">
+      <a routerLink="/equipos" routerLinkActive="active" class="t-nav-link">
+        <span class="t-nav-link-text">Equipos</span>
+      </a>
+      <a routerLink="/jugadores" routerLinkActive="active" class="t-nav-link">
+        <span class="t-nav-link-text">Jugadores</span>
+      </a>
+      <a routerLink="/partidos" routerLinkActive="active" class="t-nav-link">
+        <span class="t-nav-link-text">Partidos</span>
+      </a>
+    </div>
+  </div>
 </nav>

@@ -8,6 +8,10 @@
       "jasmine"
     ]
   },
+  "exclude": [
+    "src/**/*.server.ts",
+    "src/server.ts"
+  ],
   "include": [
     "src/**/*.ts"
   ]

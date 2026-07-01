@@ -1,1 +1,126 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-pitch: #059669;
+  --color-pitch-dark: #047857;
+  --color-pitch-light: #34D399;
+  --color-pitch-bright: #10B981;
+  --color-gold: #F59E0B;
+  --color-gold-light: #FDE68A;
+  --color-bg: #F0FDF4;
+  --color-bg-alt: #ECFDF5;
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #9CA3AF;
+  --color-border: #D1FAE5;
+  --color-danger: #DC2626;
+  --color-nav-bg: #064E3B;
+  --color-nav-text: #ECFDF5;
+  --color-nav-active: #F59E0B;
+
+  --bs-success: #059669;
+  --bs-success-rgb: 5, 150, 105;
+  --bs-primary: #059669;
+  --bs-primary-rgb: 5, 150, 105;
+  --bs-warning: #F59E0B;
+  --bs-warning-rgb: 245, 158, 11;
+  --bs-danger: #DC2626;
+  --bs-danger-rgb: 220, 38, 38;
+  --bs-body-bg: #F0FDF4;
+  --bs-body-color: #111827;
+  --bs-body-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-border-radius: 0.5rem;
+  --bs-border-radius-lg: 0.75rem;
+  --bs-card-border-radius: 0.75rem;
+  --bs-card-border-color: #D1FAE5;
+  --bs-card-cap-bg: transparent;
+  --bs-card-cap-color: inherit;
+}
+
+body {
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--bs-card-border-radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 1.25rem;
+}
+
+.btn-success {
+  --bs-btn-bg: var(--color-pitch);
+  --bs-btn-border-color: var(--color-pitch);
+  --bs-btn-hover-bg: var(--color-pitch-dark);
+  --bs-btn-hover-border-color: var(--color-pitch-dark);
+  --bs-btn-active-bg: var(--color-pitch-dark);
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--color-pitch);
+  --bs-btn-border-color: var(--color-pitch);
+  --bs-btn-hover-bg: var(--color-pitch);
+  --bs-btn-hover-border-color: var(--color-pitch);
+  --bs-btn-active-bg: var(--color-pitch-dark);
+}
+
+.bg-success {
+  --bs-bg-opacity: 1;
+  background-color: rgba(var(--bs-success-rgb), var(--bs-bg-opacity)) !important;
+}
+
+.badge.bg-success {
+  background-color: var(--color-pitch) !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-pitch);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+a {
+  color: var(--color-pitch);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-pitch-dark);
+  text-decoration: underline;
+}
+
+.t-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.t-page-header h2 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+
+.t-search {
+  border: 1px solid var(--color-border);
+  border-radius: var(--bs-border-radius);
+}
+
+.t-search:focus {
+  border-color: var(--color-pitch);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.fw-medium {
+  font-weight: 500 !important;
+}

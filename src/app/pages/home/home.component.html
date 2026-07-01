@@ -1,82 +1,51 @@
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Torneo de Fútbol</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <!-- Hero Section -->
-    <div class="hero-section">
-        <div class="container text-center">
-            <!-- Logo/Título -->
-            <div class="logo">
-                ⚽ Torneos de Fútbol ⚽
-            </div>
-            
-            <!-- Descripción -->
-            <h1 class="display-4 mb-4">Torneos de Fútbol</h1>
-            <p class="lead mb-5">Gestiona tu torneo de manera profesional</p>
-            
-            <!-- Botones Centrales -->
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <div class="d-flex flex-column flex-md-row justify-content-center align-items-center">
-                        <!-- Botón Equipos -->
-                        <button class="btn btn-color btn-custom" routerLink="/equipos">
-                            <i class="fas fa-users me-2"></i>
-                            EQUIPOS
-                        </button>
-                        
-                        <!-- Botón Partidos -->
-                        <button class="btn btn-color btn-custom" routerLink="/partidos">
-                            <i class="fas fa-trophy me-2"></i>
-                            PARTIDOS
-                        </button>
-                        
-                        <!-- Botón Jugadores -->
-                        <button class="btn btn-color btn-custom" routerLink="/jugadores">
-                            <i class="fas fa-user me-2"></i>
-                            JUGADORES
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Información adicional -->
-            <div class="row mt-5">
-                <div class="col-md-4">
-                    <div class="card bg-transparent border-light text-white">
-                        <div class="card-body text-center">
-                            <h3>{{ filteredEquipos.length }}</h3>
-                            <p>Equipos Registrados</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card bg-transparent border-light text-white">
-                        <div class="card-body text-center">
-                            <h3>{{ filteredPartidos.length }}</h3>
-                            <p>Partidos Jugados</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card bg-transparent border-light text-white">
-                        <div class="card-body text-center">
-                            <h3>{{ filteredJugadores.length }}</h3>
-                            <p>Jugadores Activos</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="t-hero">
+  <div class="t-hero-bg"></div>
+  <div class="t-hero-content">
+    <div class="t-hero-badge">Torneo Deportivo</div>
+    <h1 class="t-hero-title">Gestión de Torneos</h1>
+    <p class="t-hero-subtitle">Administra equipos, jugadores y partidos desde un solo lugar</p>
+    <div class="t-hero-actions">
+      <a class="t-hero-btn t-hero-btn-equipos" routerLink="/equipos">
+        <span class="t-hero-btn-icon">👥</span>
+        <span class="t-hero-btn-label">Equipos</span>
+        <span class="t-hero-btn-count">{{ filteredEquipos.length }} registrados</span>
+      </a>
+      <a class="t-hero-btn t-hero-btn-jugadores" routerLink="/jugadores">
+        <span class="t-hero-btn-icon">🏃</span>
+        <span class="t-hero-btn-label">Jugadores</span>
+        <span class="t-hero-btn-count">{{ filteredJugadores.length }} registrados</span>
+      </a>
+      <a class="t-hero-btn t-hero-btn-partidos" routerLink="/partidos">
+        <span class="t-hero-btn-icon">🏆</span>
+        <span class="t-hero-btn-label">Partidos</span>
+        <span class="t-hero-btn-count">{{ filteredPartidos.length }} jugados</span>
+      </a>
     </div>
+  </div>
+</section>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Font Awesome para íconos -->
-    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
-</body>
-</html>
+<section class="t-stats-section">
+  <div class="t-stats-grid">
+    <div class="t-stat-card">
+      <div class="t-stat-icon t-stat-icon-teams">👥</div>
+      <div class="t-stat-body">
+        <span class="t-stat-number">{{ filteredEquipos.length }}</span>
+        <span class="t-stat-label">Equipos</span>
+      </div>
+    </div>
+    <div class="t-stat-card">
+      <div class="t-stat-icon t-stat-icon-players">🏃</div>
+      <div class="t-stat-body">
+        <span class="t-stat-number">{{ filteredJugadores.length }}</span>
+        <span class="t-stat-label">Jugadores</span>
+      </div>
+    </div>
+    <div class="t-stat-card">
+      <div class="t-stat-icon t-stat-icon-matches">🏆</div>
+      <div class="t-stat-body">
+        <span class="t-stat-number">{{ filteredPartidos.length }}</span>
+        <span class="t-stat-label">Partidos</span>
+      </div>
+    </div>
+  </div>
+</section>

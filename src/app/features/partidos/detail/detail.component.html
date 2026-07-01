@@ -1,148 +1,92 @@
-<div class="container mt-4">
-  <div class="row">
-    <div class="col-12">
-      <!-- Header -->
-      <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a routerLink="/partidos" class="text-decoration-none">
-              <i class="bi bi-arrow-left me-1"></i>Volver a Partidos
-            </a>
-          </li>
-          <li class="breadcrumb-item active" aria-current="page">
-            Detalle del Partido
-          </li>
-        </ol>
-      </nav>
+<div class="container py-4">
+  <a routerLink="/partidos" class="text-muted text-decoration-none mb-3 d-inline-block small">
+    ← Volver a partidos
+  </a>
 
-      <!-- Loading -->
-      <div *ngIf="loading" class="text-center py-5">
-        <div class="spinner-border text-primary" role="status">
-          <span class="visually-hidden">Cargando...</span>
-        </div>
-        <p class="mt-2 text-muted">Cargando información del partido...</p>
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-success" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-2 text-muted small">Cargando información del partido...</p>
+  </div>
+
+  <div *ngIf="error && !loading" class="alert alert-danger py-2 small">
+    <strong>Error:</strong> {{ error }}
+    <div class="mt-2">
+      <button class="btn btn-outline-danger btn-sm" routerLink="/partidos">Volver a la lista</button>
+    </div>
+  </div>
+
+  <div *ngIf="partido && !loading">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 fw-bold">Detalle del Partido</h4>
+        <span class="badge bg-success">ID {{ partido.id }}</span>
       </div>
 
-      <!-- Error -->
-      <div *ngIf="error && !loading" class="alert alert-danger">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>
-        <strong>Error:</strong> {{ error }}
-        <div class="mt-2">
-          <button class="btn btn-outline-danger btn-sm" routerLink="/partidos">
-            Volver a la lista
-          </button>
-        </div>
-      </div>
-
-      <!-- Detalle del partido -->
-      <div *ngIf="partido && !loading" class="card shadow">
-        <div class="card-header bg-success text-white">
-          <div class="d-flex justify-content-between align-items-center">
-            <h4 class="mb-0">
-              <i class="bi bi-eye-fill me-2"></i>Detalle del Partido
-            </h4>
-            <span class="badge bg-light text-dark fs-6">{{ partido.id }}</span>
+      <div class="card-body">
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <small class="text-muted d-block mb-1">Fecha y hora</small>
+            <p class="fw-bold mb-0">{{ partido.fecha | date:'fullDate' }} - {{ partido.fecha | date:'shortTime' }}</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <small class="text-muted d-block mb-1">Resultado</small>
+            <p class="fw-bold mb-0" [ngClass]="getResultadoClass()">{{ getResultado() }}</p>
           </div>
         </div>
 
-        <div class="card-body">
-          <!-- Información básica -->
-          <div class="row mb-4">
-            <div class="col-md-6">
-              <h6 class="text-muted mb-2">
-                <i class="bi bi-calendar-event me-2"></i>Fecha y Hora
-              </h6>
-              <p class="fs-5">{{ partido.fecha | date:'fullDate' }} a las {{ partido.fecha | date:'shortTime' }}</p>
-            </div>
-            <div class="col-md-6">
-              <h6 class="text-muted mb-2">
-                <i class="bi bi-graph-up me-2"></i>Resultado
-              </h6>
-              <p class="fs-5 fw-bold" [ngClass]="getResultadoClass()">{{ getResultado() }}</p>
+        <div class="row align-items-center text-center mb-4 p-4 bg-light rounded-3">
+          <div class="col-5">
+            <h4 class="fw-bold mb-1">{{ equipoLocalNombre }}</h4>
+            <small class="text-muted">Local</small>
+          </div>
+          <div class="col-2">
+            <div class="d-flex align-items-center justify-content-center gap-3">
+              <span class="display-5 fw-bold">{{ partido.golesLocal }}</span>
+              <span class="text-muted fs-3">-</span>
+              <span class="display-5 fw-bold">{{ partido.golesVisitante }}</span>
             </div>
           </div>
+          <div class="col-5">
+            <h4 class="fw-bold mb-1">{{ equipoVisitanteNombre }}</h4>
+            <small class="text-muted">Visitante</small>
+          </div>
+        </div>
 
-          <!-- Marcador -->
-          <div class="row align-items-center text-center mb-4 p-4 bg-light rounded">
-            <div class="col-5">
-              <div class="equipo-info">
-                <h3 class="fw-bold text-primary">{{ equipoLocalNombre }}</h3>
-                <small class="text-muted">Equipo Local (ID: {{ partido.equipoLocalId }})</small>
-              </div>
-            </div>
-            
-            <div class="col-2">
-              <div class="score-display">
-                <span class="display-4 fw-bold text-dark">{{ partido.golesLocal }}</span>
-                <span class="mx-3 display-6">-</span>
-                <span class="display-4 fw-bold text-dark">{{ partido.golesVisitante }}</span>
-              </div>
-            </div>
-            
-            <div class="col-5">
-              <div class="equipo-info">
-                <h3 class="fw-bold text-danger">{{ equipoVisitanteNombre }}</h3>
-                <small class="text-muted">Equipo Visitante (ID: {{ partido.equipoVisitanteId }})</small>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card bg-success text-white text-center border-0">
+              <div class="card-body py-3">
+                <div class="fs-2 fw-bold">{{ partido.golesLocal }}</div>
+                <small>Goles Local</small>
               </div>
             </div>
           </div>
-
-          <!-- Resumen del partido -->
-          <div class="row">
-            <div class="col-12">
-              <h5 class="border-bottom pb-2">
-                <i class="bi bi-clipboard-data me-2"></i>Resumen del Partido
-              </h5>
-              <div class="row text-center">
-                <div class="col-md-4 mb-3">
-                  <div class="card bg-success text-white">
-                    <div class="card-body">
-                      <h4 class="mb-0">{{ partido.golesLocal }}</h4>
-                      <small>Goles Local</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <div class="card bg-info text-white">
-                    <div class="card-body">
-                      <h4 class="mb-0">{{ partido.golesLocal + partido.golesVisitante }}</h4>
-                      <small>Total Goles</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <div class="card bg-danger text-white">
-                    <div class="card-body">
-                      <h4 class="mb-0">{{ partido.golesVisitante }}</h4>
-                      <small>Goles Visitante</small>
-                    </div>
-                  </div>
-                </div>
+          <div class="col-md-4">
+            <div class="card text-center border-0" style="background: #F0FDF4;">
+              <div class="card-body py-3">
+                <div class="fs-2 fw-bold" style="color: var(--color-pitch);">{{ partido.golesLocal + partido.golesVisitante }}</div>
+                <small class="text-muted">Total Goles</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card bg-danger text-white text-center border-0">
+              <div class="card-body py-3">
+                <div class="fs-2 fw-bold">{{ partido.golesVisitante }}</div>
+                <small>Goles Visitante</small>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="card-footer bg-light">
-          <div class="d-flex justify-content-between align-items-center">
-            <small class="text-muted">
-              Última actualización: {{ partido.fecha | date:'short' }}
-            </small>
-            <div class="btn-group">
-              <button 
-                class="btn btn-outline-primary"
-                [routerLink]="['/partidos/edit', partido.id]"
-              >
-                <i class="bi bi-pencil-square me-1"></i>Editar
-              </button>
-              <button 
-                class="btn btn-outline-danger"
-                (click)="onDelete()"
-              >
-                <i class="bi bi-trash me-1"></i>Eliminar
-              </button>
-            </div>
-          </div>
+      <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+        <small class="text-muted">Actualizado: {{ partido.fecha | date:'short' }}</small>
+        <div class="btn-group">
+          <button class="btn btn-outline-warning btn-sm" [routerLink]="['/partidos/edit', partido.id]">Editar</button>
+          <button class="btn btn-outline-danger btn-sm" (click)="onDelete()">Eliminar</button>
         </div>
       </div>
     </div>

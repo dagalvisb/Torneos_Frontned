@@ -1,98 +1,68 @@
-<div class="container mt-4" *ngIf="Jugador">
-  <!-- Header con navegación -->
-  <div class="row p-2 mb-3 rounded">
-    <div class="col-10">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb bg-transparent p-0 mb-0">
-          <li class="breadcrumb-item">
-            <a routerLink="/jugadores">Jugadores</a>
-          </li>
-          <li class="breadcrumb-item active" aria-current="page">
-            {{ Jugador.nombre }}
-          </li>
-        </ol>
-      </nav>
-    </div>
-  </div>
+<div class="container py-4" *ngIf="Jugador">
+  <a routerLink="/jugadores" class="text-muted text-decoration-none mb-3 d-inline-block small">
+    ← Volver a jugadores
+  </a>
 
-  <!-- Loading -->
-  <div *ngIf="loading" class="text-center">
-    <div class="spinner-border text-primary" role="status">
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-success" role="status">
       <span class="visually-hidden">Cargando...</span>
     </div>
-    <p class="mt-2">Cargando información del jugador...</p>
+    <p class="mt-2 text-muted small">Cargando información del jugador...</p>
   </div>
 
-  <!-- Error -->
-  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+  <div *ngIf="error" class="alert alert-danger py-2 small" role="alert">
     <strong>Error:</strong> {{ error }}
-    <button type="button" class="btn-close" (click)="onClearError()" aria-label="Cerrar" title="Cerrar"></button>
+    <button type="button" class="btn-close float-end" (click)="onClearError()" title="Cerrar"></button>
   </div>
 
-  <!-- Información del jugador -->
-  <div class="row" *ngIf="!loading">
+  <div class="row g-4" *ngIf="!loading">
     <div class="col-md-8">
       <div class="card">
-        <div class="card-header d-flex bg-success text-white justify-content-between align-items-center">
-          <h3 class="mb-0">{{ Jugador.nombre }}</h3>
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h4 class="mb-0 fw-bold">{{ Jugador.nombre }}</h4>
+          <span class="badge" [class]="getBadgeClass(Jugador.posicion)">{{ Jugador.posicion }}</span>
         </div>
         <div class="card-body">
           <div class="row">
-            <div class="col-md-6">
-              <h5>Información General</h5>
-              <table class="table table-borderless">
-                <tr>
-                  <td><strong>Posición:</strong></td>
-                  <td>
-                    <span class="badge" 
-                          [class]="getBadgeClass(Jugador.posicion)">
-                      {{ Jugador.posicion }}
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>Edad:</strong></td>
-                  <td><span>{{ Jugador.edad }} años</span></td>
-                </tr>
-              </table>
+            <div class="col-sm-6 mb-3">
+              <small class="text-muted d-block">Edad</small>
+              <span class="fw-bold fs-5">{{ Jugador.edad }} años</span>
+            </div>
+            <div class="col-sm-6 mb-3">
+              <small class="text-muted d-block">Posición</small>
+              <span class="badge fs-6 mt-1" [class]="getBadgeClass(Jugador.posicion)">{{ Jugador.posicion }}</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Panel lateral con acciones -->
     <div class="col-md-4">
       <div class="card">
-        <div class="card-header bg-success text-white">
-          <h5 class="mb-0">Acciones</h5>
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold">Acciones</h5>
         </div>
-        <div class="card-body">
-          <div class="d-grid gap-2">
-            <a [routerLink]="['/jugadores/edit', Jugador.id]" class="btn btn-warning">
-              <i class="fas fa-edit"></i> Editar Jugador
-            </a>
-            <button type="button" class="btn btn-danger" (click)="onDeleteJugador()">
-              <i class="fas fa-trash"></i> Eliminar Jugador
-            </button>
-            <a routerLink="/jugadores" class="btn btn-secondary">
-              <i class="fas fa-arrow-left"></i> Volver a la Lista
-            </a>
-          </div>
+        <div class="card-body d-grid gap-2">
+          <a [routerLink]="['/jugadores/edit', Jugador.id]" class="btn btn-outline-warning">
+            Editar Jugador
+          </a>
+          <button type="button" class="btn btn-outline-danger" (click)="onDeleteJugador()">
+            Eliminar Jugador
+          </button>
+          <a routerLink="/jugadores" class="btn btn-outline-secondary">
+            Volver a la lista
+          </a>
         </div>
       </div>
 
-      <!-- Información del equipo -->
       <div class="card mt-3">
-        <div class="card-header bg-success text-white">
-          <h6 class="mb-0">Información del Equipo</h6>
+        <div class="card-header">
+          <h6 class="mb-0 fw-bold">Equipo</h6>
         </div>
         <div class="card-body">
-          <p class="mb-1"><strong>Equipo:</strong></p>
-          <h3 class="fw-bold">{{ equipoNombre }}</h3>
-          <a [routerLink]="['/equipos', Jugador.equipoId]" 
-             class="btn btn-outline-success btn-sm">
-            <i class="fas fa-external-link-alt"></i> Ver Equipo
+          <p class="fw-bold fs-5 mb-2">{{ equipoNombre }}</p>
+          <a [routerLink]="['/equipos', Jugador.equipoId]" class="btn btn-outline-success btn-sm">
+            Ver equipo
           </a>
         </div>
       </div>
@@ -100,20 +70,11 @@
   </div>
 </div>
 
-<!-- Mensaje si no se encuentra el jugador -->
-<div class="container mt-4" *ngIf="!Jugador && !loading">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card text-center">
-        <div class="card-body">
-          <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
-          <h4>Jugador no encontrado</h4>
-          <p class="text-muted">El jugador que buscas no existe o ha sido eliminado.</p>
-          <a routerLink="/jugadores" class="btn btn-primary">
-            <i class="fas fa-arrow-left"></i> Volver a la Lista
-          </a>
-        </div>
-      </div>
-    </div>
+<div class="container py-4" *ngIf="!Jugador && !loading">
+  <div class="text-center py-5">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">❓</div>
+    <h5 class="text-muted">Jugador no encontrado</h5>
+    <p class="text-muted mb-3">El jugador no existe o ha sido eliminado.</p>
+    <a routerLink="/jugadores" class="btn btn-success">Volver a jugadores</a>
   </div>
 </div>
